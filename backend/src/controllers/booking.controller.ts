@@ -15,3 +15,22 @@ export const bookEventTickets = async (req: Request, res: Response): Promise<voi
 
   res.status(201).json({ booking });
 };
+
+export const getMyBookings = async (req: Request, res: Response): Promise<void> => {
+  if (!req.user) {
+    throw new AppError("Authentication required", 401, "UNAUTHORIZED");
+  }
+
+  const bookings = await bookingService.getUserBookings(req.user.id);
+  res.status(200).json({ bookings });
+};
+
+export const cancelBooking = async (req: Request, res: Response): Promise<void> => {
+  if (!req.user) {
+    throw new AppError("Authentication required", 401, "UNAUTHORIZED");
+  }
+
+  const bookingId = validateUuidParam(req.params.id);
+  const booking = await bookingService.cancelBooking(bookingId, req.user.id);
+  res.status(200).json({ booking });
+};

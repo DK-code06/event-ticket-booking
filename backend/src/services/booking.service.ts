@@ -39,6 +39,19 @@ export class BookingService {
     );
     return toBookingDto(booking);
   }
+
+  async getUserBookings(userId: string): Promise<BookingDto[]> {
+    const bookings = await bookingRepository.findByUserId(userId);
+    return bookings.map(toBookingDto);
+  }
+
+  async cancelBooking(bookingId: string, userId: string): Promise<BookingDto> {
+    const cancelled = await bookingRepository.cancelBookingTransactional(
+      bookingId,
+      userId
+    );
+    return toBookingDto(cancelled);
+  }
 }
 
 export const bookingService = new BookingService();

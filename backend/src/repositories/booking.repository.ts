@@ -10,9 +10,26 @@ interface LockedEventRow {
   seatsAvailable: number;
 }
 
+interface LockedBookingRow {
+  id: string;
+  userId: string;
+  eventId: string;
+  tickets: number;
+  status: BookingStatus;
+  eventDateTime: Date;
+}
+
 export type BookingWithEvent = Booking & { event: Event };
 
 export class BookingRepository {
+  async findByUserId(userId: string): Promise<BookingWithEvent[]> {
+    return prisma.booking.findMany({
+      where: { userId },
+      include: { event: true },
+      orderBy: { bookedAt: "desc" },
+    });
+  }
+
   async createBookingTransactional(
     userId: string,
     eventId: string,
@@ -68,6 +85,66 @@ export class BookingRepository {
           tickets,
           totalPrice,
           status: BookingStatus.CONFIRMED,
+        },
+        include: { event: true },
+      });
+    });
+  }
+
+  async cancelBookingTransactional(
+    bookingId: string,
+    userId: string
+  ): Promise<BookingWithEvent> {
+    return prisma.$transaction(async (tx) => {
+      const rows = await tx.$queryRaw<LockedBookingRow[]>`
+        SELECT b.id, b."userId", b."eventId", b.tickets, b.status, e."dateTime" AS "eventDateTime"
+        FROM "Booking" b
+        INNER JOIN "Event" e ON e.id = b."eventId"
+        WHERE b.id = ${bookingId}::uuid
+        FOR UPDATE OF b
+      `;
+
+      const booking = rows[0];
+      if (!booking) {
+        throw new AppError("Booking not found", 404, "BOOKING_NOT_FOUND");
+      }
+
+      if (booking.userId !== userId) {
+        throw new AppError(
+          "You do not have permission to cancel this booking",
+          403,
+          "FORBIDDEN"
+        );
+      }
+
+      if (booking.status === BookingStatus.CANCELLED) {
+        throw new AppError(
+          "Booking has already been cancelled",
+          409,
+          "BOOKING_ALREADY_CANCELLED"
+        );
+      }
+
+      if (new Date(booking.eventDateTime) <= new Date()) {
+        throw new AppError(
+          "Cannot cancel a booking after the event has started",
+          400,
+          "EVENT_ALREADY_STARTED"
+        );
+      }
+
+      await tx.event.update({
+        where: { id: booking.eventId },
+        data: {
+          seatsAvailable: { increment: booking.tickets },
+        },
+      });
+
+      return tx.booking.update({
+        where: { id: bookingId },
+        data: {
+          status: BookingStatus.CANCELLED,
+          cancelledAt: new Date(),
         },
         include: { event: true },
       });
