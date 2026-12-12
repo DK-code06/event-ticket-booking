@@ -1,5 +1,6 @@
 import { UserRole } from "@prisma/client";
 import { Router } from "express";
+import { bookEventTickets } from "../controllers/booking.controller";
 import {
   addSeats,
   createEvent,
@@ -27,5 +28,6 @@ router.post(
   authorize(UserRole.ADMIN),
   asyncHandler(addSeats)
 );
+router.post("/:id/book", authenticate, asyncHandler(bookEventTickets));
 
 export { router as eventRouter };
