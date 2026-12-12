@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { AppError } from "../utils/AppError";
+import { parseWithValidation } from "../utils/validation";
 
 const registerSchema = z.object({
   name: z
@@ -31,22 +31,6 @@ const loginSchema = z.object({
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
-
-const parseWithValidation = <T>(schema: z.ZodType<T>, payload: unknown): T => {
-  const result = schema.safeParse(payload);
-  if (!result.success) {
-    throw new AppError(
-      "Validation failed",
-      400,
-      "VALIDATION_ERROR",
-      result.error.issues.map((issue) => ({
-        field: issue.path.join("."),
-        message: issue.message,
-      }))
-    );
-  }
-  return result.data;
-};
 
 export const validateRegisterInput = (payload: unknown): RegisterInput =>
   parseWithValidation(registerSchema, payload);
