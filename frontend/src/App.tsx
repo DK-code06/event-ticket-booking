@@ -6,6 +6,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
 import { AdminPage } from "./pages/AdminPage";
 import { BookingsPage } from "./pages/BookingsPage";
+import { EventDetailsPage } from "./pages/EventDetailsPage";
 import { EventsPage } from "./pages/EventsPage";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
@@ -17,6 +18,7 @@ export function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<EventsPage />} />
+            <Route path="/events/:id" element={<EventDetailsPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
