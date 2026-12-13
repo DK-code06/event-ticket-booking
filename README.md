@@ -259,24 +259,41 @@ Full test results and coverage metrics are documented in [test-reports/test-repo
 ## 16. My AI Usage
 
 ### AI Tools Used
-- **Google Antigravity AI coding assistant** (with automated terminal, file editing, and browser QA subagent tools) was used throughout the development lifecycle.
+- Google Antigravity AI coding assistant.
 
-### How AI Assisted with Development
-- Diagnosed the initial Prisma 6.19.3 schema validation failure (`Native type Uuid is not supported for Default connector`), identifying the missing `datasource db` and `generator client` blocks in `schema.prisma` alongside `prisma.config.ts`.
-- Scaffolded the layered backend architecture (`controllers/`, `services/`, `repositories/`, `validators/`, `middleware/`) and React + Tailwind CSS frontend components.
-- Guided strict Red-Green-Refactor TDD cycles by writing failing unit, integration, concurrency, and UI tests prior to each phase's implementation.
-- Assisted in designing PostgreSQL `SELECT ... FOR UPDATE` row-locking transactions and database `CHECK` constraints for booking and cancellation concurrency safety.
+### My Role and Project Ownership
 
-### What Code & Tests Were AI-Assisted
-- Backend Prisma schema updates, Express app setup, authentication, event management, transactional booking/cancellation services, OpenAPI spec, and seed script.
-- Backend Jest + Supertest suites (`69` tests) and frontend Vitest + React Testing Library suites (`15` tests).
-- Frontend React pages, context providers (`AuthContext`, `ToastContext`), route guards, and responsive Tailwind styling.
+I took ownership of the project planning and development direction from the beginning. Before implementation, I defined the application requirements, identified the necessary modules, planned customer and administrator workflows, and established the overall development approach.
 
-### What Was Reviewed, Modified & Verified
-- Investigated and resolved TypeScript 7.0.2 compatibility constraints (`@swc/jest` instead of `ts-jest`, explicit `"types": ["node", "jest"]` in `tsconfig.json`, removing deprecated `moduleResolution: "Node"`).
-- Fixed UX and lint edge cases surfaced by tests and `oxlint`, including `EventCard` ticket quantity input clearing behavior and `useEffect` state initialization patterns.
-- Executed all `84` automated tests, TypeScript builds, `oxlint` checks, and a live end-to-end browser verification against Docker PostgreSQL 16.
+My contributions included:
 
-### Reflection on Benefits and Limitations of AI
-- **Benefits:** Accelerated boilerplate creation, consistent layered structure, comprehensive edge-case test generation (e.g., concurrent booking/cancellation race tests), and rapid root-cause debugging of toolchain incompatibilities.
-- **Limitations:** Required careful human/tool verification against actual environment constraints (such as TypeScript 7's Go compiler API incompatibility with `ts-jest`, Windows Docker Desktop lifecycle behavior, and exact Testing Library query specificity when toast notifications duplicate text on screen). Automated tests and live browser verification remained essential to confirm real behavior.
+- **Product Planning:** Defined the EventPass concept, its objectives, target users, and expected functionality.
+- **Feature and Module Planning:** Identified the required modules, including authentication, event management, event search, ticket booking, booking history, cancellation, and administration.
+- **Frontend Planning:** Planned the application screens, navigation, customer workflows, administrator dashboard, responsive design direction, and user experience.
+- **Backend Foundation:** Planned the backend responsibilities, API requirements, database requirements, authentication flow, and business logic.
+- **Architecture Planning:** Established the application structure and the interaction between the React frontend, Express backend, and PostgreSQL database.
+- **Technology Stack Decisions:** Selected the technologies used for the frontend, backend, database, testing, and development environment.
+- **Development Planning:** Organized implementation into development phases and established the expected functionality and quality requirements.
+
+### How AI Assisted Me
+
+I used Google Antigravity as a development assistant throughout the project. Its assistance included:
+
+- Generating initial code scaffolding and implementation suggestions based on the project requirements.
+- Providing guidance while implementing backend APIs, database operations, authentication, and business logic.
+- Assisting with React components, frontend integration, and responsive styling.
+- Suggesting test cases for business rules, edge cases, and concurrent booking scenarios.
+- Helping investigate technical errors, dependency compatibility issues, and debugging problems.
+- Assisting with documentation and test-report preparation.
+
+### Review, Integration and Verification
+
+I remained responsible for reviewing the implementation against the planned requirements, guiding changes, integrating the frontend and backend, and evaluating the application through automated tests and browser-based verification.
+
+AI-generated suggestions were treated as development assistance rather than automatically accepted as final solutions. The completed application was evaluated against the functional requirements and business rules of the assessment.
+
+### Reflection
+
+Using AI helped accelerate repetitive implementation work, explore technical solutions, and identify potential edge cases. However, defining the product requirements, deciding the application's functionality and development direction, and evaluating whether the final system met the intended requirements were important parts of my role.
+
+This project helped me understand how to use AI as a software development assistant while maintaining responsibility for technical decisions, integration, and quality.
